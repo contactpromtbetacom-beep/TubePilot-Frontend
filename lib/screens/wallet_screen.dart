@@ -213,7 +213,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 height: 40,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: _tab == i ? UiColors.purple : Colors.white,
+                  color: _tab == i ? UiColors.purple : UiColors.card,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: _tab == i ? UiColors.purple : UiColors.cardBorder.withValues(alpha: 0.7)),
                 ),
@@ -244,7 +244,7 @@ class _WalletScreenState extends State<WalletScreen> {
           OutlinedButton(
             onPressed: _pickRange,
             style: OutlinedButton.styleFrom(
-              backgroundColor: Colors.white,
+              backgroundColor: UiColors.card,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               minimumSize: const Size(0, 38),
               side: BorderSide(color: UiColors.cardBorder.withValues(alpha: 0.8)),
@@ -295,7 +295,7 @@ class _WalletScreenState extends State<WalletScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: UiColors.card,
         border: Border.all(color: AppColors.green.withValues(alpha: 0.5)),
         borderRadius: BorderRadius.circular(16),
       ),
@@ -357,7 +357,7 @@ class _WalletScreenState extends State<WalletScreen> {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: UiColors.card,
             border: Border.all(color: isRefund ? AppColors.green.withValues(alpha: 0.5) : UiColors.cardBorder.withValues(alpha: 0.6)),
             borderRadius: BorderRadius.circular(16),
           ),

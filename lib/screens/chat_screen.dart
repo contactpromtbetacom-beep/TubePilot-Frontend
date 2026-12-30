@@ -9,6 +9,8 @@ import '../widgets/app_decor.dart';
 import 'live_stream_screen.dart';
 import 'live_plans_screen.dart';
 import 'diamond_store_screen.dart';
+import 'dashboard_screen.dart';
+import '../widgets/brand.dart';
 
 // ---------------------------------------------------------------------------
 // AI CHAT (left page of the dashboard: swipe RIGHT on the dashboard to open it,
@@ -462,7 +464,7 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: UiColors.card,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => DraggableScrollableSheet(
         expand: false,
@@ -789,37 +791,32 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
   }
 
   // ------------------------------------------------------------ UI
+  void _goHome() {
+    FocusScope.of(context).unfocus();
+    if (widget.onBack != null) {
+      widget.onBack!();
+      return;
+    }
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DashboardScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Container(
-      color: UiColors.bg,
-      child: SafeArea(
-        bottom: true,
+    return Scaffold(
+      backgroundColor: UiColors.bg,
+      body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+              padding: const EdgeInsets.fromLTRB(8, 12, 16, 8),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Tube Pilot',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: UiColors.purple)),
-                        Text(
-                          _channelTitle == null ? 'Channel not connected' : 'Channel Connected ✅ - $_channelTitle',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11.5, color: UiColors.textDim),
-                        ),
-                      ],
-                    ),
-                  ),
-                  _userAvatar(radius: 18),
+                  IconButton(tooltip: 'Back', onPressed: _goHome, icon: const Icon(Icons.arrow_back_rounded)),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                      child: Text('Tube Pilot AI', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800))),
+                  const BrandLogo(size: 44),
                 ],
               ),
             ),
@@ -854,7 +851,7 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
         constraints: BoxConstraints(maxWidth: maxW * 0.76),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         decoration: BoxDecoration(
-          color: isUser ? const Color(0xFFEFE7F3) : Colors.white,
+          color: isUser ? const Color(0xFF1B2441) : UiColors.card,
           borderRadius: BorderRadius.circular(isUser ? 20 : 16),
           border: isUser ? null : Border.all(color: UiColors.cardBorder),
         ),
@@ -891,7 +888,7 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
                 children: m.actions
                     .map((a) => ActionChip(
                           label: Text(a.label, style: const TextStyle(color: UiColors.purple, fontWeight: FontWeight.w700)),
-                          backgroundColor: Colors.white,
+                          backgroundColor: UiColors.card,
                           side: const BorderSide(color: UiColors.purple),
                           onPressed: _stage == _Stage.busy ? null : a.onTap,
                         ))
@@ -917,50 +914,53 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
     );
   }
 
+  // Separate round Home button + a full-width search pill (the pill is the chat input).
   Widget _inputBar() {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 6, 16, 12),
-      padding: const EdgeInsets.fromLTRB(10, 7, 8, 7),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(34),
-        border: Border.all(color: const Color(0xFFD9D2DD)),
-        boxShadow: const [BoxShadow(color: Color(0x0F4A1A52), blurRadius: 12, offset: Offset(0, 4))],
-      ),
+    OutlineInputBorder ring() => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(32),
+          borderSide: const BorderSide(color: Color(0xFF2563EB), width: 2),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
       child: Row(
         children: [
-          IconButton(
-            onPressed: _stage == _Stage.busy ? null : _pickVideo,
-            icon: const Icon(Icons.add, color: UiColors.purple, size: 28),
+          SizedBox(
+            width: 60,
+            height: 60,
+            child: IconButton(
+              tooltip: 'Home',
+              onPressed: _goHome,
+              style: IconButton.styleFrom(
+                backgroundColor: UiColors.card,
+                side: const BorderSide(color: Color(0xFF2563EB), width: 2),
+              ),
+              icon: const Icon(Icons.home_outlined, color: Color(0xFF7EA6FF), size: 26),
+            ),
           ),
+          const SizedBox(width: 10),
           Expanded(
             child: TextField(
               controller: _ctrl,
-              minLines: 1,
-              maxLines: 4,
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _send(),
-              style: const TextStyle(fontSize: 16),
-              decoration: const InputDecoration(
-                hintText: 'Yahan likho...',
-                hintStyle: TextStyle(color: Color(0xFF8E8A96)),
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                isDense: true,
-                contentPadding: EdgeInsets.symmetric(vertical: 10),
+              decoration: InputDecoration(
+                hintText: 'Search',
+                filled: true,
+                fillColor: UiColors.card,
+                contentPadding: const EdgeInsets.symmetric(vertical: 18),
+                border: ring(),
+                enabledBorder: ring(),
+                focusedBorder: ring(),
+                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF7EA6FF)),
+                // "+" (add video) appears once the conversation has started.
+                suffixIcon: _msgs.length > 1
+                    ? IconButton(
+                        tooltip: 'Add video',
+                        onPressed: _stage == _Stage.busy ? null : _pickVideo,
+                        icon: const Icon(Icons.add, color: Color(0xFF7EA6FF)),
+                      )
+                    : null,
               ),
-            ),
-          ),
-          GestureDetector(
-            onTap: _send,
-            child: Container(
-              width: 46,
-              height: 46,
-              decoration: const BoxDecoration(color: UiColors.purple, shape: BoxShape.circle),
-              child: const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 26),
             ),
           ),
         ],
@@ -979,7 +979,7 @@ class _VideosBubble extends StatelessWidget {
     return Container(
       constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.76),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: const Color(0xFFEFE7F3), borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: const Color(0xFF1B2441), borderRadius: BorderRadius.circular(20)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -991,7 +991,7 @@ class _VideosBubble extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 8),
               padding: const EdgeInsets.fromLTRB(8, 8, 4, 8),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: UiColors.card,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: UiColors.cardBorder),
               ),
@@ -999,7 +999,7 @@ class _VideosBubble extends StatelessWidget {
                 Container(
                   width: 38,
                   height: 38,
-                  decoration: BoxDecoration(color: const Color(0xFFEFE7F3), borderRadius: BorderRadius.circular(8)),
+                  decoration: BoxDecoration(color: const Color(0xFF1B2441), borderRadius: BorderRadius.circular(8)),
                   child: const Icon(Icons.play_arrow_rounded, color: UiColors.purple, size: 24),
                 ),
                 const SizedBox(width: 10),
@@ -1034,7 +1034,7 @@ class _SetupCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: UiColors.card,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: UiColors.cardBorder),
       ),
@@ -1042,13 +1042,13 @@ class _SetupCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
           width: double.infinity,
-          color: const Color(0xFFF3EBF6),
+          color: const Color(0xFF1B2441),
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
           child: Row(children: [
             Container(
               width: 38,
               height: 38,
-              decoration: const BoxDecoration(color: Color(0xFFDDF1E7), shape: BoxShape.circle),
+              decoration: const BoxDecoration(color: Color(0xFF14352A), shape: BoxShape.circle),
               child: const Icon(Icons.check_rounded, color: Color(0xFF2E9E6B), size: 24),
             ),
             const SizedBox(width: 12),
@@ -1076,7 +1076,7 @@ class _SetupCard extends StatelessWidget {
                   Container(
                     width: 64,
                     height: 64,
-                    decoration: BoxDecoration(color: const Color(0xFFEFE7F3), borderRadius: BorderRadius.circular(10)),
+                    decoration: BoxDecoration(color: const Color(0xFF1B2441), borderRadius: BorderRadius.circular(10)),
                     child: const Icon(Icons.play_arrow_rounded, color: UiColors.purple, size: 30),
                   ),
                   const SizedBox(width: 12),
@@ -1180,7 +1180,7 @@ class _InfoCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: UiColors.cardBorder)),
+      decoration: BoxDecoration(color: UiColors.card, borderRadius: BorderRadius.circular(18), border: Border.all(color: UiColors.cardBorder)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           if (thumb != null && thumb!.isNotEmpty)
@@ -1207,7 +1207,7 @@ class _InfoCard extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------- animated logo
-/// The real TubePilot logo (assets/splash.png) with a soft breathing pulse and a
+/// The real TubePilot logo (assets/mascot.png) with a soft breathing pulse and a
 /// colour ring that spins while the bot is thinking ([active]) - like Gemini's sparkle.
 class _BotLogo extends StatefulWidget {
   final double size;
@@ -1247,7 +1247,7 @@ class _BotLogoState extends State<_BotLogo> with SingleTickerProviderStateMixin 
                     height: size + 6,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: SweepGradient(colors: [Color(0x007A2C8C), UiColors.purple, Color(0xFF52B3A0), Color(0x007A2C8C)]),
+                      gradient: SweepGradient(colors: [Color(0x002563EB), UiColors.purple, Color(0xFF52B3A0), Color(0x002563EB)]),
                     ),
                   ),
                 ),
@@ -1256,9 +1256,8 @@ class _BotLogoState extends State<_BotLogo> with SingleTickerProviderStateMixin 
                 child: Container(
                   width: size,
                   height: size,
-                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                  padding: EdgeInsets.all(size * 0.12),
-                  child: ClipOval(child: Image.asset('assets/splash.png', fit: BoxFit.contain)),
+                  decoration: const BoxDecoration(color: UiColors.card, shape: BoxShape.circle),
+                                    child: Image.asset('assets/mascot.png', fit: BoxFit.contain),
                 ),
               ),
             ],

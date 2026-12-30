@@ -46,11 +46,6 @@ public final class GeneratedPluginRegistrant {
       Log.e(TAG, "Error registering plugin flutter_secure_storage, com.it_nomads.fluttersecurestorage.FlutterSecureStoragePlugin", e);
     }
     try {
-      flutterEngine.getPlugins().add(new video.api.flutter.livestream.ApiVideoLiveStreamPlugin());
-    } catch (Exception e) {
-      Log.e(TAG, "Error registering plugin flutter_video_live_stream, video.api.flutter.livestream.ApiVideoLiveStreamPlugin", e);
-    }
-    try {
       flutterEngine.getPlugins().add(new studio.midoridesign.gal.GalPlugin());
     } catch (Exception e) {
       Log.e(TAG, "Error registering plugin gal, studio.midoridesign.gal.GalPlugin", e);
@@ -79,6 +74,11 @@ public final class GeneratedPluginRegistrant {
       flutterEngine.getPlugins().add(new com.github.rmtmckenzie.native_device_orientation.NativeDeviceOrientationPlugin());
     } catch (Exception e) {
       Log.e(TAG, "Error registering plugin native_device_orientation, com.github.rmtmckenzie.native_device_orientation.NativeDeviceOrientationPlugin", e);
+    }
+    try {
+      flutterEngine.getPlugins().add(new video.api.flutter.livestream.ApiVideoLiveStreamPlugin());
+    } catch (Exception e) {
+      Log.e(TAG, "Error registering plugin flutter_video_live_stream, video.api.flutter.livestream.ApiVideoLiveStreamPlugin", e);
     }
     try {
       flutterEngine.getPlugins().add(new com.onesignal.flutter.OneSignalPlugin());

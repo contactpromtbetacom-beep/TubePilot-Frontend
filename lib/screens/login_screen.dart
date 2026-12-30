@@ -9,7 +9,7 @@ import '../widgets/common.dart';
 import '../widgets/app_decor.dart';
 import '../providers/language_provider.dart';
 import 'username_setup_screen.dart';
-import 'dashboard_screen.dart';
+import 'chat_screen.dart';
 import 'channel_connect_screen.dart';
 
 /// Login + Sign Up (one screen, two modes) - layout follows the UPDATED UI design:
@@ -35,7 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _confirmCtrl = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  static const _hintColor = Color(0xFF6E6070);
+  static const _hintColor = Color(0xFF9AA3BA);
 
   void _startSlowHintTimer() {
     _slowHintTimer?.cancel();
@@ -79,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ? UsernameSetupScreen(freshSignup: freshSignup)
           : freshSignup
               ? const ChannelConnectScreen(isFirstTime: true)
-              : const DashboardScreen(),
+              : const ChatScreen(),
     ));
   }
 
@@ -146,7 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
         prefixIcon: Icon(icon, color: _hintColor, size: 20),
         suffixIcon: suffix,
         filled: true,
-        fillColor: Colors.white,
+        fillColor: UiColors.card,
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(vertical: 15),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide.none),
@@ -188,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
         label: const Text('Continue with Google', style: TextStyle(color: UiColors.plum, fontWeight: FontWeight.w700, fontSize: 15)),
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
-          backgroundColor: Colors.white,
+          backgroundColor: UiColors.card,
           shape: const StadiumBorder(),
           side: const BorderSide(color: UiColors.plum, width: 1.1),
         ),
@@ -357,8 +357,8 @@ class _LoginScreenState extends State<LoginScreen> {
       // Light page -> dark status bar icons.
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
-        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
       ),
       child: Scaffold(
         backgroundColor: UiColors.bg,

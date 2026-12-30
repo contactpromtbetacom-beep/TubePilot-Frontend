@@ -102,7 +102,7 @@ class _OfferVideoBoxState extends State<OfferVideoBox> {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: UiColors.card,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: UiColors.cardBorder.withValues(alpha: 0.7)),
       ),
@@ -115,12 +115,12 @@ class _OfferVideoBoxState extends State<OfferVideoBox> {
             children: [
               // placeholder (also the poster while the video loads)
               Container(
-                color: const Color(0xFFF4EEF6),
+                color: const Color(0xFF1B2441),
                 alignment: Alignment.center,
                 child: Container(
                   width: 54,
                   height: 54,
-                  decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: UiColors.card),
                   child: const Icon(Icons.play_arrow_rounded, color: UiColors.purpleDark, size: 30),
                 ),
               ),
@@ -144,7 +144,7 @@ class _OfferVideoBoxState extends State<OfferVideoBox> {
                       child: Container(
                         width: 54,
                         height: 54,
-                        decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                        decoration: const BoxDecoration(shape: BoxShape.circle, color: UiColors.card),
                         child: const Icon(Icons.replay_rounded, color: UiColors.purpleDark, size: 28),
                       ),
                     ),

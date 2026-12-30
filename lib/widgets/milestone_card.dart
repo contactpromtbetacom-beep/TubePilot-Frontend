@@ -20,11 +20,11 @@ String formatCount(num n) {
 
 // Palette: warm white canvas, plum, gold.
 class _C {
-  static const plum = Color(0xFF52235E);
-  static const purpleDark = Color(0xFF4A1A52);
-  static const purple = Color(0xFF7A2C8C);
-  static const purpleDeep = Color(0xFF5A1F6E);
-  static const mauve = Color(0xFF9B6F94);
+  static const plum = Color(0xFF4B7BF0);
+  static const purpleDark = Color(0xFF4B7BF0);
+  static const purple = Color(0xFF2563EB);
+  static const purpleDeep = Color(0xFF2563EB);
+  static const mauve = Color(0xFF7EA6FF);
 
   static const goldLight = Color(0xFFF6D98A);
   static const gold = Color(0xFFD9A441);
@@ -107,7 +107,7 @@ class MilestoneCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFFFFFFFF), Color(0xFFFFFBF6)],
+                  colors: [Color(0xFF161A26), Color(0xFF161A26)],
                 ),
               ),
               child: Column(
@@ -126,7 +126,7 @@ class MilestoneCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   const Text.rich(
                     TextSpan(children: [
-                      TextSpan(text: 'Tube', style: TextStyle(color: Color(0xFF1A1A1A))),
+                      TextSpan(text: 'Tube', style: TextStyle(color: Color(0xFFF4F5FA))),
                       TextSpan(text: 'Pilot', style: TextStyle(color: _C.plum)),
                     ]),
                     style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800, letterSpacing: -0.5, height: 1.1),
@@ -278,7 +278,7 @@ class MilestoneCard extends StatelessWidget {
                                                       gradient: const RadialGradient(
                                                         center: Alignment(-0.2, -0.4),
                                                         radius: 1.0,
-                                                        colors: [Color(0xFF7B2E8E), Color(0xFF4A1860)],
+                                                        colors: [Color(0xFF4B7BF0), Color(0xFF1D4ED8)],
                                                       ),
                                                       boxShadow: [
                                                         BoxShadow(color: _C.gold.withValues(alpha: 0.35), blurRadius: 16, spreadRadius: 1),
@@ -679,7 +679,7 @@ class _RibbonPainter extends CustomPainter {
       band,
       Paint()
         ..shader = const LinearGradient(
-          colors: [_C.goldLight, Color(0xFFFBE9B5), _C.goldLight],
+          colors: [_C.goldLight, Color(0xFF3A3118), _C.goldLight],
         ).createShader(band.outerRect),
     );
     canvas.drawRRect(
@@ -785,7 +785,7 @@ class _FramePainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFFCF4), Color(0xFFFAF3E3)],
+          colors: [Color(0xFF161A26), Color(0xFF221E14)],
         ).createShader(Offset.zero & size),
     );
     canvas.drawPath(

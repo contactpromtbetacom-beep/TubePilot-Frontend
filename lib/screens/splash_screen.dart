@@ -7,9 +7,8 @@ import '../services/storage_service.dart';
 import '../services/push_service.dart';
 import 'onboarding_screen.dart';
 import 'login_screen.dart';
-import 'dashboard_screen.dart';
-import '../widgets/app_decor.dart';
-import '../widgets/app_brand_background.dart';
+import 'chat_screen.dart';
+import '../widgets/brand.dart';
 
 /// Splash: ONLY the "Tube Pilot" text, which pops in (scale-up with a small bounce + fade).
 class SplashScreen extends StatefulWidget {
@@ -70,7 +69,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     if (!mounted) return;
     Widget next;
     if (auth.isLoggedIn) {
-      next = const DashboardScreen();
+      next = const ChatScreen();
       unawaited(PushService.initAfterLogin());
     } else {
       var onboarded = false;
@@ -88,30 +87,29 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF9FC),
-      body: AppBrandBackground(
-        child: SizedBox.expand(
-          child: Center(
-            child: FadeTransition(
-              opacity: _fade,
-              child: ScaleTransition(
-                scale: _scale,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: RichText(
-                      text: const TextSpan(
-                        style: TextStyle(fontSize: 56, fontWeight: FontWeight.w800, letterSpacing: -1.2),
-                        children: [
-                          TextSpan(text: 'Tube ', style: TextStyle(color: Color(0xFF0A0A0A))),
-                          TextSpan(text: 'Pilot', style: TextStyle(color: UiColors.plum)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+      backgroundColor: const Color(0xFF0A0D16),
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(0, -0.15),
+            radius: 1.2,
+            colors: [Color(0xFF1B3684), Color(0xFF0E1842), Color(0xFF070A16)],
+          ),
+        ),
+        child: FadeTransition(
+          opacity: _fade,
+          child: ScaleTransition(
+            scale: _scale,
+            child: const Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                BrandLogo(size: 220),
+                SizedBox(height: 24),
+                BrandName(size: 40),
+                SizedBox(height: 10),
+                Text('Your YouTube Growth Partner', style: TextStyle(color: Color(0xFFC3CBE6), fontSize: 15)),
+              ],
             ),
           ),
         ),

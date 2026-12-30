@@ -6,9 +6,9 @@ class AppColors {
   // identical to before (purple/purpleLight/pink/diamond etc.) so every
   // existing screen referencing AppColors.purple continues to work
   // unchanged — only the underlying hex values moved to Plum.
-  static const purple = Color(0xFF4B1D3F);       // PRIMARY BRAND — Plum
-  static const purpleLight = Color(0xFF7A3A67);  // lighter plum tint (hover/active/glow)
-  static const pink = Color(0xFF2A0F22);         // secondary / gradient end — near-black plum
+  static const purple = Color(0xFF2563EB);       // PRIMARY BRAND — Plum
+  static const purpleLight = Color(0xFF7EA6FF);  // lighter plum tint (hover/active/glow)
+  static const pink = Color(0xFF1D4ED8);         // secondary / gradient end — near-black plum
   static const green = Color(0xFF16A34A);
   static const red = Color(0xFFDC2626);
   static const diamond = Color(0xFFD4A017);      // warm gold — kept distinct from plum so the
@@ -25,14 +25,14 @@ class AppColors {
   // per spec. Cards stay white too (not a separate tint) so the "pure
   // white background" requirement holds everywhere; hierarchy comes from
   // the plum-tinted border instead of a background-color difference.
-  static const lightBg = Color(0xFFFFFFFF);
-  static const lightCard = Color(0xFFFFFFFF);
-  static const lightCard2 = Color(0xFFF7F0F5);   // faint plum-white tint, used only for
+  static const lightBg = Color(0xFF0A0D16);
+  static const lightCard = Color(0xFF161A26);
+  static const lightCard2 = Color(0xFF1B2441);   // faint plum-white tint, used only for
                                                   // secondary "sunken" surfaces (chip backgrounds,
                                                   // input fill) — never the scaffold/card itself.
-  static const lightBorder = Color(0xFFE3CBDA);  // subtle plum-tinted border
-  static const lightText = Color(0xFF000000);    // pure black, per spec
-  static const lightTextDim = Color(0xFF54494F);
+  static const lightBorder = Color(0xFF262D40);  // subtle plum-tinted border
+  static const lightText = Color(0xFFF4F5FA);    // pure black, per spec
+  static const lightTextDim = Color(0xFF9AA3BA);
 
   // Dark theme surface colors. ⚠️ CONTRAST FIX: background/card colors
   // updated to the exact values requested (#121212 / #1E1B2E) since the
@@ -40,12 +40,12 @@ class AppColors {
   // low-contrast against secondary text and icons in practice. Secondary
   // text now uses literal Colors.white70 (not a custom tinted hex) so
   // contrast is guaranteed by definition rather than tuned by eye.
-  static const darkBg = Color(0xFF121212);
-  static const darkCard = Color(0xFF1E1B2E);
-  static const darkCard2 = Color(0xFF2A263D);    // slightly lighter "sunken" surface
-  static const darkBorder = Color(0xFF3D3854);   // visible against #1E1B2E without being loud
-  static const darkText = Colors.white;          // pure white, per spec
-  static const darkTextDim = Colors.white70;     // exact literal per spec (was a custom tint)
+  static const darkBg = Color(0xFF0A0D16);
+  static const darkCard = Color(0xFF161A26);
+  static const darkCard2 = Color(0xFF1B2441);    // slightly lighter "sunken" surface
+  static const darkBorder = Color(0xFF262D40);   // visible against #1E1B2E without being loud
+  static const darkText = Color(0xFFF4F5FA);          // pure white, per spec
+  static const darkTextDim = Color(0xFF9AA3BA);     // exact literal per spec (was a custom tint)
 }
 
 class AppTheme {

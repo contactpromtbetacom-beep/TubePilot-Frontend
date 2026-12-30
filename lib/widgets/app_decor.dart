@@ -3,24 +3,25 @@ import 'package:flutter/material.dart';
 /// Shared TubePilot palette + small UI pieces (card, background, buttons,
 /// bottom bar). Clean white / purple look - no festival artwork anywhere.
 class UiColors {
+  static const card = Color(0xFF161A26);
   // Page + cards
-  static const bg = Color(0xFFFDFCFE);
-  static const cardTop = Color(0xFFFFFFFF);
-  static const cardBottom = Color(0xFFFFFFFF);
-  static const cardBorder = Color(0xFFE6DDE8);
-  static const iconCircle = Color(0xFFF3ECF4);
+  static const bg = Color(0xFF0A0D16);
+  static const cardTop = Color(0xFF161A26);
+  static const cardBottom = Color(0xFF161A26);
+  static const cardBorder = Color(0xFF262D40);
+  static const iconCircle = Color(0xFF1B2441);
 
   // Brand purples (dashboard / popups)
-  static const purpleDark = Color(0xFF4A1A52); // dark plum
-  static const purple = Color(0xFF7A2C8C);
-  static const purpleDeep = Color(0xFF4A1A52);
-  static const mauve = Color(0xFF8E7BA6);
-  static const textDim = Color(0xFF6E6A78);
-  static const inkBlack = Color(0xFF1B0F20);
+  static const purpleDark = Color(0xFF4B7BF0); // dark plum
+  static const purple = Color(0xFF2563EB);
+  static const purpleDeep = Color(0xFF4B7BF0);
+  static const mauve = Color(0xFF9AA3BA);
+  static const textDim = Color(0xFF9AA3BA);
+  static const inkBlack = Color(0xFFF4F5FA);
 
   // Login / Sign-up artwork (plum header + teal leaves)
-  static const plum = Color(0xFF52235E);
-  static const authSheet = Color(0xFFF6EFF6);
+  static const plum = Color(0xFF4B7BF0);
+  static const authSheet = Color(0xFF0F1320);
   static const leaf = Color(0xFF52B3A0);
   static const leafDark = Color(0xFF4A9F8E);
   static const leafVein = Color(0xFF1F7A78);
@@ -74,7 +75,7 @@ class AppCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: UiColors.card,
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(color: UiColors.cardBorder, width: 1),
           boxShadow: [
@@ -131,9 +132,9 @@ class AppBottomNav extends StatelessWidget {
           child: Container(
             height: 64,
             decoration: BoxDecoration(
-              color: const Color(0xFFFAF7F5),
+              color: const Color(0xFF0F1320),
               borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: UiColors.purpleDark, width: 2),
+              border: Border.all(color: UiColors.purple, width: 2),
               boxShadow: [
                 BoxShadow(color: UiColors.purpleDark.withValues(alpha: 0.12), blurRadius: 14, offset: const Offset(0, 5)),
               ],
@@ -145,13 +146,19 @@ class AppBottomNav extends StatelessWidget {
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => onTap(i),
-                      child: Column(
+                      child: Container(
+                        margin: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: i == currentIndex ? const Color(0xFF1B2441) : Colors.transparent,
+                          borderRadius: BorderRadius.circular(28),
+                        ),
+                        child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             i == currentIndex ? _filled[i] : _outlined[i],
                             size: 25,
-                            color: UiColors.purpleDark,
+                            color: i == currentIndex ? const Color(0xFF7EA6FF) : UiColors.textDim,
                           ),
                           const SizedBox(height: 2),
                           FittedBox(
@@ -163,11 +170,12 @@ class AppBottomNav extends StatelessWidget {
                                 fontSize: 11.5,
                                 height: 1.1,
                                 fontWeight: i == currentIndex ? FontWeight.w800 : FontWeight.w600,
-                                color: UiColors.purpleDark,
+                                color: i == currentIndex ? const Color(0xFFF4F5FA) : UiColors.textDim,
                               ),
                             ),
                           ),
                         ],
+                        ),
                       ),
                     ),
                   ),

@@ -1,3 +1,4 @@
+import '../widgets/app_decor.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
@@ -151,7 +152,7 @@ class _CompetitorRadarScreenState extends State<CompetitorRadarScreen> {
                 if (color != null) ...[
                   CircleAvatar(
                     radius: 11,
-                    backgroundColor: Colors.white,
+                    backgroundColor: UiColors.card,
                     backgroundImage: thumb.isNotEmpty ? NetworkImage(thumb) : null,
                     child: thumb.isEmpty ? Icon(Icons.person_rounded, size: 13, color: c) : null,
                   ),

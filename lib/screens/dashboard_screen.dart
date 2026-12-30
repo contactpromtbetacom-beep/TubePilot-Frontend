@@ -119,10 +119,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
-        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
         systemNavigationBarColor: UiColors.bg,
-        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarIconBrightness: Brightness.light,
         systemNavigationBarDividerColor: Colors.transparent,
         systemNavigationBarContrastEnforced: false,
       ),
@@ -194,7 +194,7 @@ class _ConnectGateLayerState extends State<_ConnectGateLayer> {
       child: PopScope(
         canPop: false, // back button does nothing while the gate is on
         child: Material(
-          color: const Color(0xFFFAF8FF),
+          color: const Color(0xFF0A0D16),
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 28),
@@ -559,15 +559,15 @@ class _DashboardHomeState extends State<_DashboardHome> with WidgetsBindingObser
         // DashboardScreen, so this must NOT touch it).
         systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.dark,
-          statusBarBrightness: Brightness.light,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
         ),
         toolbarHeight: 66,
         titleSpacing: 16,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset('assets/splash.png', width: 40, height: 40),
+            Image.asset('assets/mascot.png', width: 44, height: 44),
             const SizedBox(width: 8),
             Flexible(
               child: Column(
@@ -787,40 +787,6 @@ class _DashboardHomeState extends State<_DashboardHome> with WidgetsBindingObser
                     ),
                   const SizedBox(height: 20),
 
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: () => Navigator.of(context)
-                          .push(MaterialPageRoute(builder: (_) => const UploadScreen()))
-                          .then((_) => _load(showLoader: false)),
-                      icon: const Icon(Icons.cloud_upload_rounded),
-                      label: const Text('Upload Video'),
-                      style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  _featureCard(
-                    icon: Icons.bolt_rounded,
-                    title: 'Credit Store',
-                    subtitle: 'Buy credits for uploads and AI tools.',
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DiamondStoreScreen())),
-                  ),
-                  const SizedBox(height: 10),
-                  _featureCard(
-                    icon: Icons.podcasts_rounded,
-                    title: 'Live Stream Plans',
-                    subtitle: 'Plans are separate from Credits.',
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LivePlansScreen())),
-                  ),
-                  const SizedBox(height: 10),
-                  _featureCard(
-                    icon: Icons.card_giftcard_rounded,
-                    title: 'Share & Get 2 Credits FREE',
-                    subtitle: 'Invite a creator to TubePilot.',
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ReferEarnScreen())),
-                  ),
-                  const SizedBox(height: 18),
-
                   // ---- Quick Actions ----
                   Text(
                     context.tr('quick_actions'),
@@ -869,7 +835,7 @@ class _DashboardHomeState extends State<_DashboardHome> with WidgetsBindingObser
                         Expanded(
                           child: _quickAction(
                             icon: Icons.workspace_premium_rounded,
-                            label: 'Credit Store',
+                            label: 'Premium',
                             onTap: () => Navigator.of(context)
                                 .push(MaterialPageRoute(builder: (_) => const DiamondStoreScreen()))
                                 .then((_) => _load(showLoader: false)),
@@ -959,43 +925,6 @@ class _DashboardHomeState extends State<_DashboardHome> with WidgetsBindingObser
                   ),
                   const SizedBox(height: _kRowGap),
 
-                  // ---- Recent Activity ----
-                  AppCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const _IconCircle(icon: Icons.bolt_rounded, size: 34, iconSize: 19),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                context.tr('recent_activity_home'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: UiColors.purpleDark),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        if (recentVideos.isEmpty)
-                          _emptyStrip(
-                            icon: Icons.history_rounded,
-                            text: context.tr('no_recent_activity'),
-                          )
-                        else
-                          ...recentVideos.map((e) => _mediaRow(
-                                context,
-                                thumbnailUrl: e['thumbnailUrl'],
-                                title: e['title'] ?? '',
-                                platform: e['platform'],
-                                badgeLabel: context.tr('status_published'),
-                                dateLabel: formatDate(e['publishedAt'] ?? e['scheduledAt']),
-                              )),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),

@@ -458,7 +458,7 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
   // Card look shared by the YouTube card (white, radius 20, soft shadow).
   BoxDecoration _cardDecoration({Gradient? gradient}) {
     return BoxDecoration(
-      color: Colors.white,
+      color: UiColors.card,
       gradient: gradient,
       borderRadius: BorderRadius.circular(20),
       border: Border.all(color: UiColors.cardBorder.withValues(alpha: 0.55)),

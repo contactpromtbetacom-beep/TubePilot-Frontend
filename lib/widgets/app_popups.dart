@@ -107,7 +107,7 @@ class AppPopupShell extends StatelessWidget {
         ),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: UiColors.card,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: UiColors.cardBorder, width: 1.2),
             boxShadow: [
@@ -248,7 +248,7 @@ class _WelcomeDialogState extends State<_WelcomeDialog> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('assets/splash.png', width: 38, height: 38),
+              Image.asset('assets/mascot.png', width: 38, height: 38),
               const SizedBox(width: 6),
               RichText(
                 text: const TextSpan(
@@ -461,7 +461,7 @@ Future<bool> showSubscriptionOfferPopup(
   final r = await showDialog<bool>(
     context: context,
     barrierDismissible: false,
-    barrierColor: const Color(0xFFFAF8FF),
+    barrierColor: const Color(0xFF0A0D16),
     useSafeArea: false, // full screen; the page handles the safe area itself
     builder: (_) => _SubscriptionOfferDialog(
       intro: intro,
@@ -512,7 +512,7 @@ class _SubscriptionOfferDialog extends StatelessWidget {
         canPop: canClose,
         child: SizedBox.expand(
           child: Material(
-            color: const Color(0xFFFAF8FF),
+            color: const Color(0xFF0A0D16),
             child: SafeArea(
               child: Center(
                 child: SingleChildScrollView(
@@ -527,7 +527,7 @@ class _SubscriptionOfferDialog extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: UiColors.card,
                             borderRadius: BorderRadius.circular(28),
                             border: Border.all(color: UiColors.cardBorder.withValues(alpha: 0.7)),
                             boxShadow: [BoxShadow(color: UiColors.purpleDark.withValues(alpha: 0.08), blurRadius: 24, offset: const Offset(0, 8))],

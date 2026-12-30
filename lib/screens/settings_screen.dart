@@ -175,7 +175,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   static const _switchActiveColor = AppColors.purple;
   static const _switchInactiveThumbColor = Color(0xFFBDBDBD);
-  static const _switchInactiveTrackColor = Color(0xFFE0E0E0);
+  static const _switchInactiveTrackColor = Color(0xFF262D40);
 
   @override
   Widget build(BuildContext context) {

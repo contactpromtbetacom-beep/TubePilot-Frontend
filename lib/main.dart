@@ -13,7 +13,7 @@ import 'services/api_service.dart';
 import 'services/push_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/splash_screen.dart';
-import 'screens/dashboard_screen.dart';
+import 'screens/chat_screen.dart';
 import 'screens/meta_page_picker_screen.dart';
 import 'screens/my_videos_screen.dart';
 import 'widgets/common.dart';
@@ -38,10 +38,10 @@ void main() async {
   try {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
+      statusBarIconBrightness: Brightness.light,
       systemNavigationBarColor: Colors.transparent,
       systemNavigationBarDividerColor: Colors.transparent,
-      systemNavigationBarIconBrightness: Brightness.dark,
+      systemNavigationBarIconBrightness: Brightness.light,
       systemNavigationBarContrastEnforced: false,
     ));
   } catch (error) {
@@ -233,7 +233,7 @@ class _TubePilotAppState extends State<TubePilotApp> {
     }
 
     navigatorKey.currentState?.pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const DashboardScreen()),
+      MaterialPageRoute(builder: (_) => const ChatScreen()),
       (route) => false,
     );
 
@@ -281,9 +281,9 @@ class _TubePilotAppState extends State<TubePilotApp> {
               navigatorObservers: [PopupNavObserver()],
               title: 'TubePilot',
               debugShowCheckedModeBanner: false,
-              theme: AppTheme.light.copyWith(pageTransitionsTheme: _pageTransitions),
+              theme: AppTheme.dark.copyWith(pageTransitionsTheme: _pageTransitions),
               darkTheme: AppTheme.dark.copyWith(pageTransitionsTheme: _pageTransitions),
-              themeMode: themeProvider.themeMode,
+              themeMode: ThemeMode.dark,
               // ONE bottom nav bar for the whole app, drawn here below the Navigator so it
               // shows on every screen after login. It is visible only while the Dashboard is
               // alive and hidden while the keyboard is open.

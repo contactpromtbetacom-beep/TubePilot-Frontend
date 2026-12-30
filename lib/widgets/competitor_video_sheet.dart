@@ -21,8 +21,8 @@ Future<void> showCompetitorVideoSheet(
     // this sheet see-through so the page behind it showed through the text.
     // Use a solid colour instead.
     backgroundColor: Theme.of(context).brightness == Brightness.dark
-        ? const Color(0xFF1B1422)
-        : const Color(0xFFFFF8E7),
+        ? const Color(0xFFF4F5FA)
+        : const Color(0xFF221E14),
     clipBehavior: Clip.antiAlias,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22))),

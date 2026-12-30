@@ -1,3 +1,4 @@
+import '../widgets/app_decor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -8,7 +9,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/custom_dropdown.dart';
 import '../widgets/app_brand_background.dart';
-import 'dashboard_screen.dart';
+import 'chat_screen.dart';
 import 'channel_connect_screen.dart';
 
 
@@ -167,7 +168,7 @@ class _UsernameSetupScreenState extends State<UsernameSetupScreen> {
     final picked = await showModalBottomSheet<_Country>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: UiColors.card,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (sheetContext) {
         String q = '';
@@ -237,7 +238,7 @@ class _UsernameSetupScreenState extends State<UsernameSetupScreen> {
   Future<void> _openLanguageSheet() async {
     final selected = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: UiColors.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -315,7 +316,7 @@ class _UsernameSetupScreenState extends State<UsernameSetupScreen> {
       if (!mounted) return;
         final next = widget.freshSignup
           ? const ChannelConnectScreen(isFirstTime: true)
-          : const DashboardScreen();
+          : const ChatScreen();
         Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => next));
     } catch (e) {
       if (mounted) showApiError(context, e);
@@ -331,7 +332,7 @@ class _UsernameSetupScreenState extends State<UsernameSetupScreen> {
 
     return Scaffold(
       // Same off-white base + watermark as Splash.
-      backgroundColor: const Color(0xFFFAF7FC),
+      backgroundColor: const Color(0xFF0A0D16),
       body: AppBrandBackground(
         child: SafeArea(
           child: Padding(

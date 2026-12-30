@@ -84,7 +84,7 @@ class AppBrandBackground extends StatelessWidget {
     final baseTheme = Theme.of(context);
 
     return Container(
-      color: usesImageBackground ? const Color(0xFFFDFCFE) : const Color(0xFFFAF7FC),
+      color: usesImageBackground ? const Color(0xFF0A0D16) : const Color(0xFF0A0D16),
       child: Stack(
         children: [
           Positioned.fill(

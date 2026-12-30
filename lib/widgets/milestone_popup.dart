@@ -190,7 +190,7 @@ class _MilestoneDialogState extends State<_MilestoneDialog> {
   }
 
   ButtonStyle get _btnStyle => ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
+        backgroundColor: UiColors.card,
         foregroundColor: UiColors.plum,
         disabledBackgroundColor: Colors.white70,
         elevation: 0,

@@ -1,3 +1,4 @@
+import '../widgets/app_decor.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/api_service.dart';
@@ -180,7 +181,7 @@ class _DiamondStoreScreenState extends State<DiamondStoreScreen> {
                             child: Container(
                               margin: const EdgeInsets.all(28),
                               padding: const EdgeInsets.all(24),
-                              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                              decoration: BoxDecoration(color: UiColors.card, borderRadius: BorderRadius.circular(16)),
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [

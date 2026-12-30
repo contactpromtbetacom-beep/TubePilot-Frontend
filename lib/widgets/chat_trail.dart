@@ -84,7 +84,7 @@ class _ChatTrailOverlayState extends State<ChatTrailOverlay> with SingleTickerPr
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 28),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(color: UiColors.card, borderRadius: BorderRadius.circular(20)),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: const [

@@ -77,6 +77,7 @@ flutter:
     - assets/companylogo.png
     - assets/signature.png
     - assets/icon.png
+    - assets/mascot.png
     - assets/splash.png
     - assets/nav_bg.png
     - assets/nav_left.png
@@ -89,6 +90,6 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon.png"
-  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_background: "#2563EB"
   adaptive_icon_foreground: "assets/icon.png"
   remove_alpha_ios: true

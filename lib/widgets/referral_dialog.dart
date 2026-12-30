@@ -42,7 +42,7 @@ Future<void> showReferralDialog(BuildContext context) async {
                 errorText: errorText,
                 errorMaxLines: 3,
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: UiColors.card,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),

@@ -1,3 +1,4 @@
+import 'app_decor.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
@@ -20,7 +21,7 @@ InputDecoration circularDropdownDecoration(
     hintText: hintText,
     prefixIcon: prefixIcon,
     filled: true,
-    fillColor: isDark ? AppColors.darkCard : Colors.white,
+    fillColor: isDark ? AppColors.darkCard : UiColors.card,
     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(30.0),
@@ -137,7 +138,7 @@ class PickerField extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : Colors.white,
+          color: isDark ? AppColors.darkCard : UiColors.card,
           borderRadius: BorderRadius.circular(30.0),
           border: Border.all(color: AppColors.purple),
         ),

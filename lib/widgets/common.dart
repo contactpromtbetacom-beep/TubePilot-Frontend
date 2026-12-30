@@ -1,3 +1,4 @@
+import 'app_decor.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -121,7 +122,7 @@ class _TopToastState extends State<_TopToast> with SingleTickerProviderStateMixi
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: UiColors.card,
                       borderRadius: BorderRadius.circular(14),
                       border: Border(left: BorderSide(color: accent, width: 4)),
                       boxShadow: [
@@ -135,7 +136,7 @@ class _TopToastState extends State<_TopToast> with SingleTickerProviderStateMixi
                         Expanded(
                           child: Text(
                             widget.message,
-                            style: const TextStyle(color: Colors.black87, fontSize: 13.5, fontWeight: FontWeight.w600),
+                            style: const TextStyle(color: Color(0xFFF4F5FA), fontSize: 13.5, fontWeight: FontWeight.w600),
                           ),
                         ),
                       ],
