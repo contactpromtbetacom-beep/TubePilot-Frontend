@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared TubePilot palette + small UI pieces (card, background, buttons,
 /// bottom bar). Clean white / purple look - no festival artwork anywhere.

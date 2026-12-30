@@ -1,5 +1,5 @@
 import 'app_decor.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 
 /// The exact circular-pill decoration from the spec, factored out so both

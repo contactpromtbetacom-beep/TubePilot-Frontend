@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../config.dart';
 import '../services/api_service.dart';
@@ -41,7 +41,14 @@ class AuthProvider extends ChangeNotifier {
       if (token == null) return;
       try {
         final res = await _api.me().timeout(const Duration(seconds: 10));
-        _user = res['user'];
+        final data = res['data'];
+        final payload = data is Map ? Map<String, dynamic>.from(data) : res;
+        final userValue = payload['user'] ?? payload['profile'];
+        if (userValue is Map) {
+          _user = Map<String, dynamic>.from(userValue);
+        } else {
+          throw Exception('The server returned an invalid session.');
+        }
       } catch (error) {
         debugPrint('[Startup] session restore failed; showing signed-out app: $error');
         _user = null;
@@ -59,12 +66,31 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> _saveSessionFromAuthResponse(Map<String, dynamic> res) async {
-    await StorageService.setAccessToken(res['accessToken']);
-    if (res['refreshToken'] != null) {
-      await StorageService.setRefreshToken(res['refreshToken']);
+    final data = res['data'];
+    final payload = data is Map ? Map<String, dynamic>.from(data) : res;
+    final accessToken = payload['accessToken'] ?? payload['token'];
+    final refreshToken = payload['refreshToken'];
+    if (accessToken is! String || accessToken.isEmpty) {
+      throw Exception('Login succeeded but the server did not return an access token.');
+    }
+
+    Map<String, dynamic>? user;
+    final userValue = payload['user'] ?? payload['profile'] ?? (payload.containsKey('id') ? payload : null);
+    if (userValue is Map) {
+      user = Map<String, dynamic>.from(userValue);
+    }
+    if (user == null) {
+      throw Exception('Login succeeded but the server did not return user information.');
+    }
+
+    await StorageService.setAccessToken(accessToken);
+    if (refreshToken is String && refreshToken.isNotEmpty) {
+      await StorageService.setRefreshToken(refreshToken);
+    } else {
+      await StorageService.deleteRefreshToken();
     }
     await StorageService.clearSuccessfulAuthState();
-    _user = res['user'];
+    _user = user;
     notifyListeners();
   }
 
@@ -159,7 +185,14 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> setupUsername({required String username, required String language, String? avatar}) async {
     final res = await _api.setupUsername(username: username, language: language, avatar: avatar);
-    _user = res['user'];
+    final data = res['data'];
+    final payload = data is Map ? Map<String, dynamic>.from(data) : res;
+    final userValue = payload['user'] ?? payload['profile'];
+    if (userValue is Map) {
+      _user = Map<String, dynamic>.from(userValue);
+    } else {
+      throw Exception('Username was saved but the server returned an invalid profile.');
+    }
     notifyListeners();
   }
 

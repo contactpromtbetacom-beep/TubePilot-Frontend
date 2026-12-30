@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_custom_tabs/flutter_custom_tabs.dart' as custom_tabs;
@@ -52,8 +52,6 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
     'support_cat_app_bug',
     'support_cat_other',
   ];
-  Map<String, dynamic>? _metaStatus;
-  bool _loadingMeta = true;
   Map<String, dynamic>? _liveChannel;
   bool _loadingChannel = false;
   bool _liveChannelFetchFailed = false;
@@ -100,12 +98,9 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
 
   Future<void> _loadMetaStatus() async {
     try {
-      final res = await ApiService.instance.getMetaStatus();
-      if (mounted) setState(() => _metaStatus = res);
+      await ApiService.instance.getMetaStatus();
     } catch (_) {
-      if (mounted) setState(() => _metaStatus = null);
-    } finally {
-      if (mounted) setState(() => _loadingMeta = false);
+      // Meta status is optional and has no UI state in this screen.
     }
   }
 

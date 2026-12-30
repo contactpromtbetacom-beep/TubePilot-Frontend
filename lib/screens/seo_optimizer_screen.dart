@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../providers/language_provider.dart';
 import '../widgets/channel_video_list.dart';
 import '../widgets/app_brand_background.dart';

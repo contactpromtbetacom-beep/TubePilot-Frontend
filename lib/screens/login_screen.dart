@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../services/auth_provider.dart';
@@ -10,7 +10,6 @@ import '../widgets/app_decor.dart';
 import '../providers/language_provider.dart';
 import 'username_setup_screen.dart';
 import 'chat_screen.dart';
-import 'channel_connect_screen.dart';
 
 /// Login + Sign Up (one screen, two modes) - layout follows the UPDATED UI design:
 /// light page with faint play-icon pattern + big plum "Hello!", light rounded sheet with pill fields.
@@ -74,12 +73,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _goNext(Map<String, dynamic>? user, {required bool freshSignup}) {
     final username = user?['username'];
+    final usernameMissing =
+        username is! String || username.trim().isEmpty;
     Navigator.of(context).pushReplacement(MaterialPageRoute(
-      builder: (_) => (freshSignup || username == null || username == '')
+      builder: (_) => (freshSignup || usernameMissing)
           ? UsernameSetupScreen(freshSignup: freshSignup)
-          : freshSignup
-              ? const ChannelConnectScreen(isFirstTime: true)
-              : const ChatScreen(),
+          : const ChatScreen(),
     ));
   }
 

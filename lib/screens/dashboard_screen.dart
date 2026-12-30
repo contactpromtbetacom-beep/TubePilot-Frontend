@@ -1,5 +1,5 @@
 import 'dart:math' show max;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,7 +30,6 @@ import 'channel_audit_screen.dart';
 import 'competitor_radar_screen.dart';
 // Quick Actions has a "Live Stream" button.
 import 'live_stream_screen.dart';
-import 'live_plans_screen.dart';
 import 'refer_earn_screen.dart';
 // Starts loading the Rs1 offer video early (fast popup)
 import '../widgets/offer_video.dart';
@@ -392,6 +391,7 @@ class _DashboardHomeState extends State<_DashboardHome> with WidgetsBindingObser
     // Save the time BEFORE showing: if the app is closed while the popup is open,
     // it must still count as "shown today" (it used to appear on every app open).
     await prefs.setInt(kIdeasPopupLastShownKey, now);
+    if (!mounted) return false;
     final shown = await showIdeaPopup(context, channelNiche: niche.isNotEmpty ? niche : null);
     if (!shown) {
       // nothing was shown (no ideas / error) -> don't burn the 24h window
@@ -544,7 +544,6 @@ class _DashboardHomeState extends State<_DashboardHome> with WidgetsBindingObser
   @override
   Widget build(BuildContext context) {
     final diamondBalance = (data?['diamondBalance'] ?? 0) as num;
-    final worthUploads = diamondBalance ~/ _diamondCostPerUpload;
     final free = _freeUploads();
 
     // The background is provided by DashboardScreen, so this Scaffold is simply transparent.
@@ -1131,40 +1130,6 @@ class _IconCircle extends StatelessWidget {
       alignment: Alignment.center,
       decoration: const BoxDecoration(shape: BoxShape.circle, color: UiColors.iconCircle),
       child: Icon(icon, color: UiColors.purpleDeep, size: iconSize),
-    );
-  }
-}
-
-class _MetricCard extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  final String? subtitle;
-  final VoidCallback? onTap;
-  const _MetricCard({required this.icon, required this.label, required this.value, this.subtitle, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _IconCircle(icon: icon, size: 36, iconSize: 19),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: const TextStyle(color: UiColors.purpleDark, fontSize: 12.5, fontWeight: FontWeight.w700),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: UiColors.purpleDark, height: 1.2)),
-          if (subtitle != null)
-            Text(subtitle!, style: const TextStyle(color: UiColors.textDim, fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis),
-        ],
-      ),
     );
   }
 }

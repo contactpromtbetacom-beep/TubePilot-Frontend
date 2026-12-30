@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app is light-only. Kept as a (very small) ChangeNotifier because main.dart's
 /// MultiProvider and MaterialApp.themeMode still reference it.

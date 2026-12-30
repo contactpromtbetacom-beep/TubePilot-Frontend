@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String formatMilestone(num n) {
   String trim(double v) => v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');

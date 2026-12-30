@@ -35,6 +35,9 @@ class StorageService {
   static Future<void> setRefreshToken(String token) =>
       _secureStorage.write(key: _refreshTokenKey, value: token);
 
+  static Future<void> deleteRefreshToken() =>
+      _secureStorage.delete(key: _refreshTokenKey);
+
   static Future<void> clearTokens() async {
     await _secureStorage.delete(key: _accessTokenKey);
     await _secureStorage.delete(key: _refreshTokenKey);

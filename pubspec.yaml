@@ -61,7 +61,10 @@ dependencies:
   # Payment Gateway
   payu_checkoutpro_flutter: ^1.4.5
   crypto: ^3.0.8
+  flutter_dotenv: ^5.2.1
 
+  material_ui: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -71,13 +74,12 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/videos/offer.mp4
+    - .env
     - assets/onboarding_ai.png
     - assets/diwali_bg.png
     - assets/companylogo.png
     - assets/signature.png
     - assets/icon.png
-    - assets/mascot.png
     - assets/splash.png
     - assets/nav_bg.png
     - assets/nav_left.png

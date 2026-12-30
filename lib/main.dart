@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:app_links/app_links.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -20,14 +21,17 @@ import 'widgets/common.dart';
 import 'widgets/app_brand_background.dart';
 import 'widgets/app_nav.dart';
 import 'widgets/app_decor.dart' show AppBottomNav, UiColors;
+import 'config.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
-// ⚠️ TODO: replace with your real OneSignal App ID
-const String oneSignalAppId = '205c5c05-ad00-4e06-a8f4-d7ff9245ccfd';
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await dotenv.load(fileName: '.env');
+  } catch (error) {
+    debugPrint('[Startup] .env unavailable; using AppConfig fallbacks: $error');
+  }
 
   try {
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge)
@@ -74,7 +78,7 @@ Future<void> _initBackgroundServices() async {
   }
 
   try {
-    OneSignal.initialize(oneSignalAppId);
+    OneSignal.initialize(AppConfig.oneSignalAppId);
     unawaited(OneSignal.Notifications.requestPermission(true).catchError((error) {
       debugPrint('[Startup] OneSignal permission request failed: $error');
       return false;
@@ -156,12 +160,12 @@ class _TubePilotAppState extends State<TubePilotApp> {
     try {
       final existingId = OneSignal.User.pushSubscription.id;
       if (existingId != null) {
-        ApiService.instance.registerOneSignalPlayerId(existingId).catchError((_) {});
+        ApiService.instance.registerOneSignalPlayerId(existingId).catchError((_) => <String, dynamic>{});
       }
       OneSignal.User.pushSubscription.addObserver((state) {
         final playerId = OneSignal.User.pushSubscription.id;
         if (playerId != null) {
-          ApiService.instance.registerOneSignalPlayerId(playerId).catchError((_) {});
+          ApiService.instance.registerOneSignalPlayerId(playerId).catchError((_) => <String, dynamic>{});
         }
       });
     } catch (e) {

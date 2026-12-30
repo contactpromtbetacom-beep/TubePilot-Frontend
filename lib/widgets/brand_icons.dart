@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Real brand icons (drawn with CustomPainter, no external asset/package
 /// dependency needed) — used everywhere we previously used emoji (📺 📘 📁)

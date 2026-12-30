@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_video_live_stream/flutter_video_live_stream.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';

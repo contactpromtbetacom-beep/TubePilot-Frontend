@@ -20,6 +20,7 @@ android/key.properties
 *.pem
 .env
 .env.*
+!.env.example
 serviceAccount*.json
 
 # IntelliJ related

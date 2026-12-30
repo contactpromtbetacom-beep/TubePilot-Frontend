@@ -40,6 +40,22 @@ class ApiService {
   static final ApiService instance = ApiService._internal();
   ApiService._internal();
 
+  Map<String, dynamic> _decodeObject(String body) {
+    if (body.isEmpty) return {};
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+    } catch (_) {}
+    return {};
+  }
+
+  ApiException _networkError(Object error) {
+    if (error is TimeoutException) {
+      return ApiException('The server took too long to respond. Please try again.');
+    }
+    return ApiException('Unable to connect to the server. Check your internet connection.');
+  }
+
   Future<Map<String, dynamic>> _request(
     String path, {
     String method = 'GET',
@@ -54,33 +70,24 @@ class ApiService {
 
     final uri = Uri.parse('${AppConfig.apiBaseUrl}$path');
     http.Response res;
-    switch (method) {
-      case 'POST':
-        res = await http.post(uri,
-            headers: headers, body: body != null ? jsonEncode(body) : null);
-        break;
-      case 'PATCH':
-        res = await http.patch(uri,
-            headers: headers, body: body != null ? jsonEncode(body) : null);
-        break;
-      case 'PUT':
-        res = await http.put(uri,
-            headers: headers, body: body != null ? jsonEncode(body) : null);
-        break;
-      case 'DELETE':
-        res = await http.delete(uri,
-            headers: headers, body: body != null ? jsonEncode(body) : null);
-        break;
-      default:
-        res = await http.get(uri, headers: headers);
+    try {
+      final future = switch (method) {
+        'POST' => http.post(uri,
+            headers: headers, body: body != null ? jsonEncode(body) : null),
+        'PATCH' => http.patch(uri,
+            headers: headers, body: body != null ? jsonEncode(body) : null),
+        'PUT' => http.put(uri,
+            headers: headers, body: body != null ? jsonEncode(body) : null),
+        'DELETE' => http.delete(uri,
+            headers: headers, body: body != null ? jsonEncode(body) : null),
+        _ => http.get(uri, headers: headers),
+      };
+      res = await future.timeout(const Duration(seconds: 30));
+    } catch (error) {
+      throw _networkError(error);
     }
 
-    Map<String, dynamic> data = {};
-    if (res.body.isNotEmpty) {
-      try {
-        data = jsonDecode(res.body) as Map<String, dynamic>;
-      } catch (_) {}
-    }
+    final data = _decodeObject(res.body);
 
     if (res.statusCode == 401 && data['code'] == 'TOKEN_EXPIRED' && retry) {
       final refreshed = await _refreshAccessToken();
@@ -109,10 +116,14 @@ class ApiService {
         Uri.parse('${AppConfig.apiBaseUrl}/auth/refresh'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'refreshToken': refreshToken}),
-      );
-      final data = jsonDecode(res.body) as Map<String, dynamic>;
-      if (data['success'] == true) {
-        await StorageService.setAccessToken(data['accessToken']);
+      ).timeout(const Duration(seconds: 30));
+      final data = _decodeObject(res.body);
+      final accessToken = data['accessToken'] ?? data['token'];
+      if (res.statusCode >= 200 &&
+          res.statusCode < 300 &&
+          accessToken is String &&
+          accessToken.isNotEmpty) {
+        await StorageService.setAccessToken(accessToken);
         return true;
       }
     } catch (_) {}

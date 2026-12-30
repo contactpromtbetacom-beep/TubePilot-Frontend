@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Global state of the bottom navigation bar (one bar for the WHOLE app).
 ///

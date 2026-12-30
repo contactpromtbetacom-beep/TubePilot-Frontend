@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../services/api_service.dart';
@@ -78,7 +78,6 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
   String? _scheduleIso; // null = now / auto
   bool _autoSlot = false;
   bool _awaitingHandle = false;
-  String? _channelTitle;
   // Auto upload (no approval) is decided from what the user SAYS ("bina approval ke upload karo").
   bool _auto = false;
   static final _autoWords = RegExp(
@@ -104,7 +103,6 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
       final response = await ApiService.instance.getYoutubeChannel();
       final channel = response['success'] == true ? response['channel'] : null;
       if (mounted && channel is Map) {
-        setState(() => _channelTitle = (channel['channelTitle'] ?? 'YouTube Channel').toString());
       }
     } catch (_) {}
   }
@@ -537,7 +535,7 @@ class _ChatScreenState extends State<ChatScreen> with AutomaticKeepAliveClientMi
     if (iso != null) {
       final d = DateTime.parse(iso).toLocal();
       final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
-      when = '${d.day}/${d.month}/${d.year} ${h}:${d.minute.toString().padLeft(2, '0')} ${d.hour >= 12 ? 'PM' : 'AM'}';
+      when = '${d.day}/${d.month}/${d.year} $h:${d.minute.toString().padLeft(2, '0')} ${d.hour >= 12 ? 'PM' : 'AM'}';
     } else {
       when = auto || _videos.length > 1 ? 'Auto slot (best time)' : 'Abhi';
     }
